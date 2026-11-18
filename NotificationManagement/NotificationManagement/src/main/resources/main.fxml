@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.CheckBox?>
+
+<TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE"
+         xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="com.nsu.notificationmanagement.controller.MainController">
+    <tabs>
+
+        <!-- ================= DASHBOARD ================= -->
+        <Tab text="Dashboard">
+            <VBox spacing="20">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                <Label text="Notification status report" styleClass="title"/>
+                <HBox spacing="16">
+                    <VBox styleClass="card" spacing="4">
+                        <Label text="Total" styleClass="card-caption"/>
+                        <Label fx:id="totalLabel" text="0" styleClass="card-number"/>
+                    </VBox>
+                    <VBox styleClass="card" spacing="4">
+                        <Label text="Queued" styleClass="card-caption"/>
+                        <Label fx:id="queuedLabel" text="0" styleClass="card-number"/>
+                    </VBox>
+                    <VBox styleClass="card" spacing="4">
+                        <Label text="Read" styleClass="card-caption"/>
+                        <Label fx:id="readLabel" text="0" styleClass="card-number"/>
+                    </VBox>
+                    <VBox styleClass="card" spacing="4">
+                        <Label text="Skipped" styleClass="card-caption"/>
+                        <Label fx:id="skippedLabel" text="0" styleClass="card-number"/>
+                    </VBox>
+                </HBox>
+                <Label fx:id="announcementCountLabel" styleClass="muted"/>
+                <Button text="Refresh" onAction="#onRefreshDashboard"/>
+            </VBox>
+        </Tab>
+
+                <!-- ================= ANNOUNCEMENTS ================= -->
+        <Tab text="Announcements">
+            <VBox spacing="10">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="New announcement (broadcast to ALL users)" styleClass="title"/>
+                <TextField fx:id="annSubjectField" promptText="Subject (max 120 characters)"/>
+                <TextArea fx:id="annBodyArea" promptText="Message (max 500 characters)"
+                          prefRowCount="3" wrapText="true"/>
+                <HBox spacing="10">
+                    <Button text="Publish announcement" onAction="#onPublishAnnouncement"
+                            styleClass="primary"/>
+                    <Button text="Use add/drop reminder template" onAction="#onUseDeadlineTemplate"/>
+                </HBox>
+                <Label text="Published announcements" styleClass="title"/>
+                <TableView fx:id="annTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="annDateCol" text="Date" prefWidth="140"/>
+                        <TableColumn fx:id="annSubjectCol" text="Subject" prefWidth="300"/>
+                        <TableColumn fx:id="annBodyCol" text="Message" prefWidth="480"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+        
+                <!-- ================= SEND NOTIFICATION ================= -->
+        <Tab text="Send Notification">
+            <VBox spacing="10" maxWidth="640">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="Send a simulated notification" styleClass="title"/>
+                <Label text="Email and SMS are simulated: messages are stored, never really sent."
+                       styleClass="muted"/>
+                <TextField fx:id="sendRecipientField" promptText="Recipient username, e.g. NSU123462"/>
+                <HBox spacing="10">
+                    <ComboBox fx:id="sendCategoryCombo" prefWidth="200"/>
+                    <ComboBox fx:id="sendChannelCombo" prefWidth="200"/>
+                </HBox>
+                <TextField fx:id="sendSubjectField" promptText="Subject (max 120 characters)"/>
+                <TextArea fx:id="sendBodyArea" promptText="Message (max 500 characters)"
+                          prefRowCount="4" wrapText="true"/>
+                <HBox spacing="10">
+                    <Button text="Send" onAction="#onSend" styleClass="primary"/>
+                    <Button text="Clear" onAction="#onClearSend"/>
+                </HBox>
+                <Label fx:id="sendResultLabel" wrapText="true"/>
+            </VBox>
+        </Tab>
+
+        <!-- ================= SIMULATED OUTBOX ================= -->
+        <Tab text="Simulated Outbox">
+            <VBox spacing="10">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="Simulated email and SMS outbox" styleClass="title"/>
+                <HBox spacing="10">
+                    <ComboBox fx:id="outboxFilterCombo" prefWidth="180"
+                              onAction="#onOutboxFilterChanged"/>
+                    <Label text="Click a message to preview it." styleClass="muted"/>
+                </HBox>
+                <TableView fx:id="outboxTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="oIdCol" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="oTypeCol" text="Type" prefWidth="70"/>
+                        <TableColumn fx:id="oToCol" text="To" prefWidth="110"/>
+                        <TableColumn fx:id="oSubjectCol" text="Subject" prefWidth="380"/>
+                        <TableColumn fx:id="oStatusCol" text="Status" prefWidth="90"/>
+                        <TableColumn fx:id="oDateCol" text="Created" prefWidth="140"/>
+                    </columns>
+                </TableView>
+                <VBox fx:id="previewBox" spacing="8" styleClass="email-preview" minHeight="150">
+                    <Label fx:id="previewHeaderLabel" styleClass="preview-header" wrapText="true"/>
+                    <Label fx:id="previewBodyLabel" wrapText="true"/>
+                    <Label fx:id="previewStatusLabel" styleClass="muted" wrapText="true"/>
+                </VBox>
+            </VBox>
+        </Tab>
+        
+                <!-- ================= HISTORY ================= -->
+        <Tab text="Notification History">
+            <VBox spacing="10">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="History, search and filters" styleClass="title"/>
+                <HBox spacing="8">
+                    <TextField fx:id="historyKeywordField"
+                               promptText="Search recipient, subject or message" prefWidth="280"/>
+                    <ComboBox fx:id="historyChannelCombo" prefWidth="130"/>
+                    <ComboBox fx:id="historyStatusCombo" prefWidth="120"/>
+                    <ComboBox fx:id="historyCategoryCombo" prefWidth="140"/>
+                    <Button text="Search" onAction="#onSearch" styleClass="primary"/>
+                    <Button text="Clear" onAction="#onClearSearch"/>
+                </HBox>
+                <TableView fx:id="historyTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="hIdCol" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="hRecipientCol" text="Recipient" prefWidth="100"/>
+                        <TableColumn fx:id="hChannelCol" text="Channel" prefWidth="90"/>
+                        <TableColumn fx:id="hCategoryCol" text="Category" prefWidth="110"/>
+                        <TableColumn fx:id="hSubjectCol" text="Subject" prefWidth="320"/>
+                        <TableColumn fx:id="hStatusCol" text="Status" prefWidth="80"/>
+                        <TableColumn fx:id="hDateCol" text="Created" prefWidth="130"/>
+                    </columns>
+                </TableView>
+                <HBox spacing="10">
+                    <Button text="Mark selected as read" onAction="#onMarkRead"/>
+                    <Label fx:id="historyCountLabel" styleClass="muted"/>
+                </HBox>
+            </VBox>
+        </Tab>
+        
+                <!-- ================= PREFERENCES ================= -->
+        <Tab text="Preferences">
+            <VBox spacing="12" maxWidth="520">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="Channel preferences" styleClass="title"/>
+                <Label text="Defaults for a user with no saved row: In-app ON, Email ON, SMS OFF."
+                       styleClass="muted"/>
+                <HBox spacing="10">
+                    <TextField fx:id="prefUsernameField" promptText="Username, e.g. NSU123461"
+                               prefWidth="260"/>
+                    <Button text="Load" onAction="#onLoadPreferences"/>
+                </HBox>
+                <CheckBox fx:id="prefInAppCheck" text="In-app notifications"/>
+                <CheckBox fx:id="prefEmailCheck" text="Email notifications (simulated)"/>
+                <CheckBox fx:id="prefSmsCheck" text="SMS notifications (simulated)"/>
+                <Button text="Save preferences" onAction="#onSavePreferences" styleClass="primary"/>
+                <Label fx:id="prefResultLabel" wrapText="true"/>
+            </VBox>
+        </Tab>
+
+    </tabs>
+</TabPane>

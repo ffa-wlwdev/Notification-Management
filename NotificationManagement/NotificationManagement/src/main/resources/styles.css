@@ -1,0 +1,33 @@
+.title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.muted {
+    -fx-text-fill: #6b7280;
+}
+
+.card {
+    -fx-background-color: #f3f4f6;
+    -fx-background-radius: 8;
+    -fx-padding: 16 28 16 28;
+    -fx-min-width: 150;
+}
+
+.card-caption {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 12px;
+}
+
+.card-number {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.button.primary {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+}
+
+.ok   { -fx-text-fill: #15803d; }
+.warn { -fx-text-fill: #b45309; }
