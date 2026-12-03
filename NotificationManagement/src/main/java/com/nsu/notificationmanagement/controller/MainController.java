@@ -125,6 +125,9 @@ public class MainController {
         historyChannelCombo.setValue(ALL);
         historyStatusCombo.setValue(ALL);
         historyCategoryCombo.setValue(ALL);
+                // Search as you type in the keyword box
+        historyKeywordField.textProperty()
+                .addListener((obs, oldText, newText) -> safely(this::runSearch));
 
         // Refresh the data whenever the user switches tab
         tabPane.getSelectionModel().selectedIndexProperty()
@@ -302,18 +305,24 @@ public class MainController {
     }
 
     // Reads the search box and the three dropdowns, then asks the service
+    // Reads the search box and the three dropdowns, then asks the service
     private void runSearch() {
-        Channel channel = ALL.equals(historyChannelCombo.getValue()) ? null
+        Channel channel = isAll(historyChannelCombo.getValue()) ? null
                 : Channel.valueOf(historyChannelCombo.getValue());
-        Status status = ALL.equals(historyStatusCombo.getValue()) ? null
+        Status status = isAll(historyStatusCombo.getValue()) ? null
                 : Status.valueOf(historyStatusCombo.getValue());
-        Category category = ALL.equals(historyCategoryCombo.getValue()) ? null
+        Category category = isAll(historyCategoryCombo.getValue()) ? null
                 : Category.valueOf(historyCategoryCombo.getValue());
 
         List<Notification> rows = notificationService.search(
                 historyKeywordField.getText(), channel, status, category);
         historyTable.setItems(FXCollections.observableArrayList(rows));
         historyCountLabel.setText(rows.size() + " notification(s)");
+    }
+
+    // A dropdown that is empty or set to "All" means no filter
+    private static boolean isAll(String value) {
+        return value == null || ALL.equals(value);
     }
 
     @FXML

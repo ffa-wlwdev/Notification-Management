@@ -130,10 +130,10 @@
                 <HBox spacing="8">
                     <TextField fx:id="historyKeywordField"
                                promptText="Search recipient, subject or message" prefWidth="280"/>
-                    <ComboBox fx:id="historyChannelCombo" prefWidth="130"/>
-                    <ComboBox fx:id="historyStatusCombo" prefWidth="120"/>
-                    <ComboBox fx:id="historyCategoryCombo" prefWidth="140"/>
-                    <Button text="Search" onAction="#onSearch" styleClass="primary"/>
+                    <ComboBox fx:id="historyChannelCombo" prefWidth="130" onAction="#onSearch"/>
+                    <ComboBox fx:id="historyStatusCombo" prefWidth="120" onAction="#onSearch"/>
+                    <ComboBox fx:id="historyCategoryCombo" prefWidth="140" onAction="#onSearch"/>
+                    <Button text="Refresh" onAction="#onSearch" styleClass="primary"/>
                     <Button text="Clear" onAction="#onClearSearch"/>
                 </HBox>
                 <TableView fx:id="historyTable" VBox.vgrow="ALWAYS">
