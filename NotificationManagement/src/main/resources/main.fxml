@@ -13,6 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Separator?>
 
 <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE"
          xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
@@ -42,25 +43,43 @@
                         <Label fx:id="skippedLabel" text="0" styleClass="card-number"/>
                     </VBox>
                 </HBox>
+                
+                <VBox fx:id="latestBox" styleClass="latest-card" spacing="4">
+                    <Label text="LATEST ANNOUNCEMENT" styleClass="latest-caption"/>
+                    <Label fx:id="latestSubjectLabel" styleClass="latest-subject" wrapText="true"/>
+                    <Label fx:id="latestBodyLabel" wrapText="true"/>
+                    <Label fx:id="latestDateLabel" styleClass="muted"/>
+                </VBox>
+                
                 <Label fx:id="announcementCountLabel" styleClass="muted"/>
                 <Button text="Refresh" onAction="#onRefreshDashboard"/>
             </VBox>
         </Tab>
 
-                <!-- ================= ANNOUNCEMENTS ================= -->
-        <Tab text="Announcements">
-            <VBox spacing="10">
+        <!-- ================= ANNOUNCEMENTS ================= -->
+          <!-- ================= WRITE ANNOUNCEMENT ================= -->
+        <Tab text="Write Announcement">
+            <VBox spacing="12">
                 <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
-                <Label text="New announcement (broadcast to ALL users)" styleClass="title"/>
-                <TextField fx:id="annSubjectField" promptText="Subject (max 120 characters)"/>
-                <TextArea fx:id="annBodyArea" promptText="Message (max 500 characters)"
-                          prefRowCount="3" wrapText="true"/>
-                <HBox spacing="10">
-                    <Button text="Publish announcement" onAction="#onPublishAnnouncement"
-                            styleClass="primary"/>
-                    <Button text="Use add/drop reminder template" onAction="#onUseDeadlineTemplate"/>
-                </HBox>
-                <Label text="Published announcements" styleClass="title"/>
+                <VBox styleClass="form-card" spacing="10" maxWidth="640">
+                    <Label text="New announcement (broadcast to ALL users)" styleClass="title"/>
+                    <TextField fx:id="annSubjectField" promptText="Subject (max 120 characters)"/>
+                    <TextArea fx:id="annBodyArea" promptText="Message (max 500 characters)"
+                              prefRowCount="5" wrapText="true"/>
+                    <HBox spacing="10">
+                        <Button text="Publish announcement" onAction="#onPublishAnnouncement"
+                                styleClass="primary"/>
+                        <Button text="Use add/drop reminder template" onAction="#onUseDeadlineTemplate"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </Tab>
+
+        <!-- ================= VIEW ANNOUNCEMENTS ================= -->
+        <Tab fx:id="announcementsTab" text="Announcements">
+            <VBox spacing="12">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="Announcement log" styleClass="title"/>
                 <TableView fx:id="annTable" VBox.vgrow="ALWAYS">
                     <columns>
                         <TableColumn fx:id="annDateCol" text="Date" prefWidth="140"/>

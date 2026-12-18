@@ -4,7 +4,7 @@
 
 CSE215.11 FALL 2026 MFT - Team 16
 
-Team member: Farin Fathmiul Alam #2612814642
+Team members: Farin Fathmiul Alam | Iffijenia Jahan Joarder
 
 
 
@@ -102,17 +102,21 @@ an outbox preview. Nothing is ever really sent.
 
 2\. Create a PostgreSQL database (for example `nsu\_rds`).
 
-3\. In pgAdmin's Query Tool, run `database/schema.sql`, then `database/seed.sql`.
+3\. Rename files `16_notification_data.sql` to `seed.sql` and `16_notification.sql` to `schema.sql`.
+
+4\. In pgAdmin's Query Tool, run `database/schema.sql`, then `database/seed.sql`.
 
 &#x20;  The seed adds 13 notifications and 7 preference rows.
 
-4\. Copy `src/main/resources/db.properties.example` to `db.properties` in the same
+5\. Copy `src/main/resources/db.properties.example` to `db.properties` in the same
 
 &#x20;  folder and set your own URL (host, port, database name), user and password.
 
 &#x20;  `db.properties` is ignored by Git and must not be committed.
 
-5\. Open the Maven project in NetBeans, Reload POM, then run the launcher class.
+6\. Open the Maven project in NetBeans, Reload POM, then run the launcher class.
+7\. Alternatively, open Git Bash, and go to the NotificationManagement folder (type: cd "/c/Users/Sanjana/Documents/CSE215 THEORY/NSU_RDS_TEAM16/NotificationManagement/NotificationManagement") then check with ls to see if you're in the right directory.
+8\. Run `mvn clean javafx:run`.
 
 
 

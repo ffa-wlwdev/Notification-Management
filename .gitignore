@@ -1,3 +1,5 @@
 /NotificationManagement/target/
 db.properties
 nbproject/private/
+*.zip
+*.zip

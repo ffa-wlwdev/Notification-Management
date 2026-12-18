@@ -31,3 +31,29 @@
 
 .ok   { -fx-text-fill: #15803d; }
 .warn { -fx-text-fill: #b45309; }
+
+
+.form-card {
+    -fx-background-color: #f3f4f6;
+    -fx-background-radius: 8;
+    -fx-padding: 16;
+}
+
+.latest-card {
+    -fx-background-color: #dbeafe;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent transparent transparent #2563eb;
+    -fx-border-width: 0 0 0 4;
+    -fx-padding: 12 16 12 16;
+}
+
+.latest-caption {
+    -fx-text-fill: #2563eb;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.latest-subject {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}

@@ -22,7 +22,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import com.nsu.notificationmanagement.model.NotificationPreference;
 import javafx.scene.control.CheckBox;
-
+import javafx.scene.control.Tab;
 import java.util.List;
 import java.util.Map;
 
@@ -41,7 +41,10 @@ public class MainController {
     @FXML private TextArea annBodyArea;
     @FXML private TableView<Notification> annTable;
     @FXML private TableColumn<Notification, String> annDateCol, annSubjectCol, annBodyCol;
-
+    @FXML private Tab announcementsTab;
+    @FXML private VBox latestBox;
+    @FXML private Label latestSubjectLabel, latestBodyLabel, latestDateLabel;
+    
     // Send Notification
     @FXML private TextField sendRecipientField, sendSubjectField;
     @FXML private TextArea sendBodyArea;
@@ -149,7 +152,10 @@ public class MainController {
 
     @FXML
     private void onRefreshDashboard() {
-        safely(this::refreshDashboard);
+        safely(() -> {
+            refreshDashboard();
+            refreshAnnouncements();
+        });
     }
 
     private void refreshDashboard() {
@@ -191,7 +197,21 @@ public class MainController {
     }
 
     private void refreshAnnouncements() {
-        annTable.setItems(FXCollections.observableArrayList(announcementService.list()));
+        List<Notification> all = announcementService.list();   // newest first
+        boolean hasAny = !all.isEmpty();
+
+        // Latest announcement card (on the Dashboard); hidden if there are none
+        latestBox.setVisible(hasAny);
+        latestBox.setManaged(hasAny);
+        if (hasAny) {
+            Notification latest = all.get(0);
+            latestSubjectLabel.setText(latest.getSubject());
+            latestBodyLabel.setText(latest.getBody());
+            latestDateLabel.setText("Published " + latest.getCreatedAtDisplay());
+        }
+
+        // The log shows every announcement
+        annTable.setItems(FXCollections.observableArrayList(all));
     }
 
     // --------------------------------------------------------------------- Send
