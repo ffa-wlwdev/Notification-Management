@@ -57,3 +57,127 @@
     -fx-font-size: 15px;
     -fx-font-weight: bold;
 }
+
+/* ================= Bigger, bolder text ================= */
+.root {
+    -fx-font-size: 15px;
+}
+
+.title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.muted {
+    -fx-text-fill: #475569;
+}
+
+.button {
+    -fx-font-weight: bold;
+}
+
+.card-caption {
+    -fx-font-size: 14px;
+    -fx-text-fill: #334155;
+}
+
+.card-number {
+    -fx-font-size: 40px;
+}
+
+.table-cell {
+    -fx-font-size: 14px;
+}
+
+.table-view .column-header .label {
+    -fx-font-size: 14px;
+}
+
+/* ================= Hide the top tab bar ================= */
+.hidden-tabs {
+    -fx-tab-min-height: 0;
+    -fx-tab-max-height: 0;
+}
+
+.hidden-tabs > .tab-header-area {
+    -fx-pref-height: 0;
+    -fx-min-height: 0;
+    -fx-max-height: 0;
+    -fx-padding: 0;
+    visibility: hidden;
+}
+
+/* ================= Sidebar ================= */
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom, #1e3a8a, #312e81);
+    -fx-padding: 24 14 24 14;
+}
+
+.brand {
+    -fx-text-fill: white;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.brand-sub {
+    -fx-text-fill: #c7d2fe;
+    -fx-font-size: 14px;
+    -fx-padding: 0 0 18 0;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #e0e7ff;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+    -fx-padding: 12 16 12 16;
+    -fx-background-radius: 10;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-border-color: transparent;
+}
+
+.nav-button.nav-active {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+}
+
+/* ================= Latest announcement card (Dashboard) ================= */
+.latest-card {
+    -fx-background-color: linear-gradient(to right, #f59e0b, #f97316);
+    -fx-background-radius: 16;
+    -fx-padding: 20 26 20 26;
+    -fx-effect: dropshadow(gaussian, rgba(249, 115, 22, 0.45), 16, 0, 0, 4);
+}
+
+.latest-card .label {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+}
+
+.latest-card .latest-caption {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-color: rgba(0, 0, 0, 0.20);
+    -fx-background-radius: 10;
+    -fx-padding: 3 10 3 10;
+}
+
+.latest-card .latest-subject {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+/* ================= White form cards ================= */
+.form-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 14;
+    -fx-padding: 22;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.10), 14, 0, 0, 3);
+}

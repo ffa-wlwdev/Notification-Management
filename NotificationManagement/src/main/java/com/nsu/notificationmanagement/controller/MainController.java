@@ -14,6 +14,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.Button;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -72,6 +73,11 @@ public class MainController {
     @FXML private TextField prefUsernameField;
     @FXML private CheckBox prefInAppCheck, prefEmailCheck, prefSmsCheck;
     @FXML private Label prefResultLabel;
+    
+        // Sidebar
+    @FXML private Button navDashboard, navWrite, navAnnouncements, navSend,
+            navOutbox, navHistory, navPrefs;
+    private List<Button> navButtons;
 
     private static final String FILTER_ALL = "All simulated";
     private static final String FILTER_EMAIL = "Email only";
@@ -135,6 +141,13 @@ public class MainController {
         // Refresh the data whenever the user switches tab
         tabPane.getSelectionModel().selectedIndexProperty()
                 .addListener((obs, oldIndex, newIndex) -> refreshAll());
+        
+                // Highlight the sidebar button that matches the visible screen
+        navButtons = List.of(navDashboard, navWrite, navAnnouncements, navSend,
+                navOutbox, navHistory, navPrefs);
+        tabPane.getSelectionModel().selectedIndexProperty()
+                .addListener((obs, oldIndex, newIndex) -> highlightNav(newIndex.intValue()));
+        highlightNav(0);
 
         refreshAll();
     }
@@ -406,6 +419,25 @@ public class MainController {
         prefResultLabel.setText(text);
     }
 
+        // ------------------------------------------------------------------ Sidebar
+
+    @FXML private void onNavDashboard()     { tabPane.getSelectionModel().select(0); }
+    @FXML private void onNavWrite()         { tabPane.getSelectionModel().select(1); }
+    @FXML private void onNavAnnouncements() { tabPane.getSelectionModel().select(2); }
+    @FXML private void onNavSend()          { tabPane.getSelectionModel().select(3); }
+    @FXML private void onNavOutbox()        { tabPane.getSelectionModel().select(4); }
+    @FXML private void onNavHistory()       { tabPane.getSelectionModel().select(5); }
+    @FXML private void onNavPrefs()         { tabPane.getSelectionModel().select(6); }
+
+    private void highlightNav(int index) {
+        for (int i = 0; i < navButtons.size(); i++) {
+            navButtons.get(i).getStyleClass().remove("nav-active");
+            if (i == index) {
+                navButtons.get(i).getStyleClass().add("nav-active");
+            }
+        }
+    }
+    
     // ------------------------------------------------------------------ Helpers
 
     // Builds the list "All", then every value of an enum
